@@ -20,7 +20,7 @@ class SendForgotPasswordEmailService {
     private mailProvider: IMailProvider,
 
     @inject('UserTokensRepository')
-    private userTokensRepository: IUserTokensRepository
+    private userTokensRepository: IUserTokensRepository,
   ) {}
 
   async execute({ email }: IRequest): Promise<void> {
@@ -36,10 +36,10 @@ class SendForgotPasswordEmailService {
       __dirname,
       '..',
       'views',
-      'forgot_password.hbs'
+      'forgot_password.hbs',
     );
 
-    this.mailProvider.sendMail({
+    await this.mailProvider.sendMail({
       to: {
         name: user.name,
         email: user.email,

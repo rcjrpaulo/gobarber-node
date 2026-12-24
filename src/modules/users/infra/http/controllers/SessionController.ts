@@ -1,6 +1,6 @@
-import { Request, Response } from "express";
-import {container} from "tsyringe";
-import AuthenticateUserService from "@modules/users/services/AuthenticateUserService";
+import { Request, Response } from 'express';
+import { container } from 'tsyringe';
+import AuthenticateUserService from '@modules/users/services/AuthenticateUserService';
 
 export default class SessionController {
   public async create(request: Request, response: Response): Promise<Response> {
@@ -13,9 +13,8 @@ export default class SessionController {
       password,
     });
 
-    delete user.password;
+    const { password: _, ...userWithoutPassword } = user;
 
-    return response.json({ user, token });
-
+    return response.json({ user: userWithoutPassword, token });
   }
-};
+}

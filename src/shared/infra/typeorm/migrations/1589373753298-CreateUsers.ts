@@ -37,7 +37,7 @@ export default class CreateUsers1589373753298 implements MigrationInterface {
             default: 'now()',
           },
         ],
-      })
+      }),
     );
   }
 

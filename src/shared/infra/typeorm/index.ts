@@ -1,3 +1,3 @@
-import { createConnection } from 'typeorm';
+import dataSource from './data-source';
 
-createConnection();
+export default dataSource.initialize();

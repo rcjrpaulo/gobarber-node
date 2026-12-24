@@ -9,7 +9,7 @@ describe('CreateUser', () => {
     const fakeHashProvider = new FakeHashProvider();
     const createUser = new CreateUserService(
       fakeUsersRepository,
-      fakeHashProvider
+      fakeHashProvider,
     );
 
     const user = await createUser.execute({
@@ -26,7 +26,7 @@ describe('CreateUser', () => {
     const fakeHashProvider = new FakeHashProvider();
     const createUser = new CreateUserService(
       fakeUsersRepository,
-      fakeHashProvider
+      fakeHashProvider,
     );
 
     await createUser.execute({
@@ -35,12 +35,12 @@ describe('CreateUser', () => {
       password: '123456',
     });
 
-    expect(
+    await expect(
       createUser.execute({
         name: 'John Doe',
         email: 'johndoe@example.com',
         password: '123456',
-      })
+      }),
     ).rejects.toBeInstanceOf(AppError);
   });
 });

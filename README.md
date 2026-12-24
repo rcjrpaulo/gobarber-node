@@ -1,33 +1,88 @@
-yarn add express
+# GoBarber API (Node.js)
 
-yarn add typescript -D
+API do GoBarber, um sistema de agendamento para barbearias. É um exercício do
+bootcamp GoStack da Rocketseat, feito em 2020 e atualizado em dezembro de 2026
+para as versões atuais do Node e das bibliotecas.
 
-yarn add @types/express -D
+O que a API faz hoje: cadastro de usuário, login com JWT, upload de avatar,
+recuperação de senha por e-mail e criação de agendamentos.
 
-yarn add eslint -D
+## Stack atual
 
-yarn add -D @typescript-eslint/eslint-plugin@latest eslint@^6.8.0 eslint-config-airbnb-base@latest eslint-plugin-import@^2.20.1 @typescript-eslint/parser@latest eslint-import-resolver-typescript
+- Node.js 24 e TypeScript 6
+- Express 5
+- TypeORM 1.x com Postgres (`pg`)
+- tsyringe (injeção de dependência)
+- JWT (`jsonwebtoken`), `bcryptjs`, `multer`, `celebrate`
+- Nodemailer (conta de teste do Ethereal) com template Handlebars
+- Jest 30 com `ts-jest`
+- ESLint 10 (flat config) com Prettier 3
+- Yarn 1 (classic)
 
-yarn add prettier eslint-config-prettier eslint-plugin-prettier -D
+## Como rodar
 
-yarn add uuidv4
+1. Instale as dependências:
 
-yarn add date-fns
+   ```sh
+   yarn
+   ```
 
-yarn add typeorm pg
+2. Copie o arquivo de exemplo e preencha os valores (segredo do JWT e dados do
+   banco):
 
-yarn add reflect-metadata
+   ```sh
+   cp .env.example .env
+   ```
 
-yarn add bcryptjs
+3. Suba um Postgres. Com Docker, por exemplo:
 
-yarn add -D @types/bcryptjs
+   ```sh
+   docker run -d --name gobarber-postgres \
+     -e POSTGRES_PASSWORD=<a mesma senha do DB_PASS> \
+     -e POSTGRES_DB=gostack_gobarber \
+     -p 5432:5432 postgres
+   ```
 
-yarn add jsonwebtoken
+4. Rode as migrations:
 
-yarn add -D @types/jsonwebtoken
+   ```sh
+   yarn migration:run
+   ```
 
-yarn add multer
+5. Inicie a API em modo de desenvolvimento (reinicia ao salvar):
 
-yarn add -D @types/multer
+   ```sh
+   yarn dev:server
+   ```
 
-yarn add express-async-errors
+   Ou gere o build e rode o JavaScript compilado:
+
+   ```sh
+   yarn build
+   yarn start
+   ```
+
+A API sobe em `http://localhost:3333` (ou na porta da variável `PORT`).
+
+## Rotas
+
+| Método | Rota               | O que faz                                   | Precisa de token |
+| ------ | ------------------ | ------------------------------------------- | ---------------- |
+| POST   | `/users`           | Cria um usuário                             | Não              |
+| POST   | `/sessions`        | Faz login e devolve o token JWT             | Não              |
+| PATCH  | `/users/avatar`    | Envia o avatar (campo `avatar`, multipart)  | Sim              |
+| POST   | `/password/forgot` | Envia o e-mail de recuperação de senha      | Não              |
+| POST   | `/password/reset`  | Troca a senha usando o token do e-mail      | Não              |
+| POST   | `/appointments`    | Cria um agendamento                         | Sim              |
+| GET    | `/files/:arquivo`  | Serve os avatares enviados                  | Não              |
+
+## Como testar
+
+```sh
+yarn test        # testes unitários (Jest), com relatório de cobertura
+yarn typecheck   # checagem de tipos
+yarn lint        # ESLint + Prettier
+```
+
+Os testes usam repositórios e provedores falsos, então não precisam de banco
+nem de internet.

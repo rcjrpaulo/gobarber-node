@@ -5,8 +5,7 @@ import {
   TableForeignKey,
 } from 'typeorm';
 
-export default class AlterProviderFieldToProviderId1589374980713
-  implements MigrationInterface {
+export default class AlterProviderFieldToProviderId1589374980713 implements MigrationInterface {
   public async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.dropColumn('appointments', 'provider');
 
@@ -16,7 +15,7 @@ export default class AlterProviderFieldToProviderId1589374980713
         name: 'provider_id',
         type: 'uuid',
         isNullable: true,
-      })
+      }),
     );
 
     await queryRunner.createForeignKey(
@@ -28,7 +27,7 @@ export default class AlterProviderFieldToProviderId1589374980713
         referencedTableName: 'users',
         onDelete: 'SET NULL',
         onUpdate: 'CASCADE',
-      })
+      }),
     );
   }
 
@@ -42,7 +41,7 @@ export default class AlterProviderFieldToProviderId1589374980713
       new TableColumn({
         name: 'provider',
         type: 'varchar',
-      })
+      }),
     );
   }
 }

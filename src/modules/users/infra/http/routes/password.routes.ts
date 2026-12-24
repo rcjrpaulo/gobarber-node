@@ -15,7 +15,7 @@ passwordRoutes.post(
       email: Joi.string().email().required(),
     },
   }),
-  forgotPasswordController.create
+  forgotPasswordController.create,
 );
 
 passwordRoutes.post(
@@ -27,7 +27,7 @@ passwordRoutes.post(
       password_confirmation: Joi.string().required().valid(Joi.ref('password')),
     },
   }),
-  resetPasswordController.create
+  resetPasswordController.create,
 );
 
 export default passwordRoutes;

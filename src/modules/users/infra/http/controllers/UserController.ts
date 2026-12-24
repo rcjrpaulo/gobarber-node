@@ -15,11 +15,11 @@ export default class UserController {
         password,
       });
 
-      delete user.password;
+      const { password: _, ...userWithoutPassword } = user;
 
-      return response.json(user);
+      return response.json(userWithoutPassword);
     } catch (error) {
-      return response.status(400).json({ error: error.message });
+      return response.status(400).json({ error: (error as Error).message });
     }
   }
 }

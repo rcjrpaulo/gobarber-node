@@ -1,7 +1,8 @@
-import {getRepository, Repository} from 'typeorm';
+import { Repository } from 'typeorm';
 
-import IAppointmentsRepository from "@modules/appointments/repositories/IAppointmentsRepository";
-import ICreateAppointmentDTO from '@modules/appointments/dtos/ICreateAppointmentDTO'
+import IAppointmentsRepository from '@modules/appointments/repositories/IAppointmentsRepository';
+import ICreateAppointmentDTO from '@modules/appointments/dtos/ICreateAppointmentDTO';
+import dataSource from '@shared/infra/typeorm/data-source';
 
 import Appointment from '../entities/Appointment';
 
@@ -9,7 +10,7 @@ class AppointmentsRepository implements IAppointmentsRepository {
   private ormRepository: Repository<Appointment>;
 
   constructor() {
-    this.ormRepository =  getRepository(Appointment);
+    this.ormRepository = dataSource.getRepository(Appointment);
   }
 
   public async findByDate(date: Date): Promise<Appointment | undefined> {
@@ -17,16 +18,18 @@ class AppointmentsRepository implements IAppointmentsRepository {
       where: { date },
     });
 
-    return findAppointment;
+    return findAppointment ?? undefined;
   }
 
-  public async create({ provider_id, date}: ICreateAppointmentDTO): Promise<Appointment> {
-    const appointment = await this.ormRepository.create({provider_id, date });
+  public async create({
+    provider_id,
+    date,
+  }: ICreateAppointmentDTO): Promise<Appointment> {
+    const appointment = await this.ormRepository.create({ provider_id, date });
 
     await this.ormRepository.save(appointment);
 
     return appointment;
-
   }
 }
 

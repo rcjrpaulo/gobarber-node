@@ -19,7 +19,7 @@ describe('ResetPasswordService', () => {
     resetPassword = new ResetPasswordService(
       fakeUsersRepository,
       fakeUserTokensRepository,
-      fakeHashProvider
+      fakeHashProvider,
     );
   });
 
@@ -50,20 +50,19 @@ describe('ResetPasswordService', () => {
       resetPassword.execute({
         token: 'non-existing-token',
         password: '123456',
-      })
+      }),
     ).rejects.toBeInstanceOf(AppError);
   });
 
   it('should not be able to reset the password with non-existing user', async () => {
-    const { token } = await fakeUserTokensRepository.generate(
-      'non-existing-user'
-    );
+    const { token } =
+      await fakeUserTokensRepository.generate('non-existing-user');
 
     await expect(
       resetPassword.execute({
         token,
         password: '123456',
-      })
+      }),
     ).rejects.toBeInstanceOf(AppError);
   });
 
@@ -86,7 +85,7 @@ describe('ResetPasswordService', () => {
       resetPassword.execute({
         token,
         password: '123123',
-      })
+      }),
     ).rejects.toBeInstanceOf(AppError);
   });
 });

@@ -1,8 +1,8 @@
 import 'reflect-metadata';
+import 'dotenv/config';
 
 import express, { Request, Response, NextFunction } from 'express';
 import cors from 'cors';
-import 'express-async-errors';
 
 import uploadConfig from '@config/uploads';
 import routes from './routes';
@@ -33,7 +33,7 @@ app.use(
       status: 'error',
       message: 'Internal server error',
     });
-  }
+  },
 );
 
 app.listen(process.env.PORT || 3333, () => {

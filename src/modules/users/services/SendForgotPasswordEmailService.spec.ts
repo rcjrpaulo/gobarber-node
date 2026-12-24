@@ -19,9 +19,9 @@ describe('SendForgotPasswordEmail', () => {
     sendForgotPasswordEmail = new SendForgotPasswordEmailService(
       fakeUsersRepository,
       fakeMailProvider,
-      fakeUserTokensRepository
+      fakeUserTokensRepository,
     );
-  })
+  });
 
   it('should be able to recover the password using the email', async () => {
     const sendMail = jest.spyOn(fakeMailProvider, 'sendMail');
@@ -34,12 +34,12 @@ describe('SendForgotPasswordEmail', () => {
 
     await sendForgotPasswordEmail.execute({ email: 'johndoe@example.com' });
 
-    expect(sendMail).toBeCalled();
+    expect(sendMail).toHaveBeenCalled();
   });
 
   it('should not be able to recover a non-existing user password', async () => {
     await expect(
-      sendForgotPasswordEmail.execute({ email: 'johndoe@example.com' })
+      sendForgotPasswordEmail.execute({ email: 'johndoe@example.com' }),
     ).rejects.toBeInstanceOf(AppError);
   });
 
@@ -56,6 +56,6 @@ describe('SendForgotPasswordEmail', () => {
       email: 'johndoe@example.com',
     });
 
-    expect(generateToken).toBeCalledWith(user.id);
+    expect(generateToken).toHaveBeenCalledWith(user.id);
   });
 });

@@ -10,7 +10,7 @@ describe('UpdateUserAvatar', () => {
 
     const updateUserAvatar = new UpdateUserAvatarService(
       fakeUsersRepository,
-      fakeStorageProvider
+      fakeStorageProvider,
     );
 
     const user = await fakeUsersRepository.create({
@@ -33,14 +33,14 @@ describe('UpdateUserAvatar', () => {
 
     const updateUserAvatar = new UpdateUserAvatarService(
       fakeUsersRepository,
-      fakeStorageProvider
+      fakeStorageProvider,
     );
 
-    expect(
+    await expect(
       updateUserAvatar.execute({
         user_id: 'non-existing-user',
         avatarFilename: 'avatar.jpg',
-      })
+      }),
     ).rejects.toBeInstanceOf(AppError);
   });
 
@@ -48,11 +48,11 @@ describe('UpdateUserAvatar', () => {
     const fakeUsersRepository = new FakeUsersRepository();
     const fakeStorageProvider = new FakeStorageProvider();
 
-    const deleteFile =  jest.spyOn(fakeStorageProvider, 'deleteFile');
+    const deleteFile = jest.spyOn(fakeStorageProvider, 'deleteFile');
 
     const updateUserAvatar = new UpdateUserAvatarService(
       fakeUsersRepository,
-      fakeStorageProvider
+      fakeStorageProvider,
     );
 
     const user = await fakeUsersRepository.create({

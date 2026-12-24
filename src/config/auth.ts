@@ -1,6 +1,12 @@
+const secret = process.env.APP_SECRET;
+
+if (!secret) {
+  throw new Error('APP_SECRET environment variable is not set.');
+}
+
 export default {
   jwt: {
-    secret: 'a036beab7418e3e617364751017a58a9',
-    expiresIn: '1d',
+    secret,
+    expiresIn: '1d' as const,
   },
 };

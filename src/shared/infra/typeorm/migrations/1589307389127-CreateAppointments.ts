@@ -1,7 +1,6 @@
 import { MigrationInterface, QueryRunner, Table } from 'typeorm';
 
-export default class CreateAppointments1589307389127
-  implements MigrationInterface {
+export default class CreateAppointments1589307389127 implements MigrationInterface {
   public async up(queryRunner: QueryRunner): Promise<void> {
     await queryRunner.createTable(
       new Table({
@@ -33,7 +32,7 @@ export default class CreateAppointments1589307389127
             default: 'now()',
           },
         ],
-      })
+      }),
     );
   }
 
